@@ -49,7 +49,7 @@ A pixel neta in a khaki Nehru jacket and saffron kurta who strolls along the top
 - **Drag him:** "Desh dekh raha hai!"
 - **Let go:** he floats down on a tricolour parachute: "Bhaiyo aur Behno, Mai to chala videsh yatra pe!"
 - **Before every walk:** he picks up his jhola: "Mai to fakeer aadmi hoon, jhola uthakar chal padunga"
-- **On his own:** raises a hand for "Sabka saath, sabka vikas!", "70 saal mein kya hua?", "Main desh nahi jhukne dunga" or "Mitron!", giggles "Khi khi khi!", and holds up a glass: "Paani peeti rahiyega devi ji"
+- **On his own:** raises a hand for "Sabka saath, sabka vikas!", "70 saal mein kya hua?", "Main desh nahi jhukne dunga" or "Mitron!", giggles "Khi khi khi!", holds up a glass: "Paani peeti rahiyega devi ji", and looks left and right: "Meloni ji kahi nazar nahi aarahi"
 - **Every few minutes:** a little burst of hearts, and more when left alone
 - With Reduce Motion on he stands still
 

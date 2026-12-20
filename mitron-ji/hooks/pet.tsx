@@ -64,6 +64,7 @@ const ANGRY_INK = '#b3261e'
 const ANGRY = 'Abki baar Modi sarkar!'
 const FAKEER = 'Mai to fakeer aadmi hoon, jhola uthakar chal padunga'
 const KHI = 'Khi khi khi!'
+const MELONI = 'Meloni ji kahi nazar nahi aarahi'
 const PAANI = 'Paani peeti rahiyega devi ji'
 // Every few minutes, a burst of hearts for a few seconds.
 const LOVE_MS = 4500
@@ -79,7 +80,7 @@ const DOUBLE = 'Are ye sajjan ko kya takleef hai bhai?'
 const DRAGGED = 'Desh dekh raha hai!'
 const LANDING = 'Bhaiyo aur Behno, Mai to chala videsh yatra pe!'
 const MORNING = 'Good morning Mitron!'
-const IDLE_LINES = ['Sabka saath, sabka vikas!', '70 saal mein kya hua?', 'Main desh nahi jhukne dunga', 'Mitron!', KHI, KHI, PAANI]
+const IDLE_LINES = ['Sabka saath, sabka vikas!', '70 saal mein kya hua?', 'Main desh nahi jhukne dunga', 'Mitron!', KHI, KHI, PAANI, MELONI]
 const dayOf = (now: number) => new Date(now).toDateString()
 const isMorning = (now: number) => { const hour = new Date(now).getHours(); return hour >= 5 && hour < 12 }
 
@@ -152,10 +153,12 @@ const Neta: ClientModule<NetaProps, State> = (props, surface) => {
         // A new line each time, never the same one twice running.
         const lines = IDLE_LINES.filter(l => l !== s.idleText)
         s.idleText = lines[Math.floor(Math.random() * lines.length)]!
-        s.idleUntil = now + (s.idleText === KHI ? 2200 : s.idleText === PAANI ? 4500 : 3500)
+        s.idleUntil = now + (s.idleText === KHI ? 2200 : s.idleText === PAANI || s.idleText === MELONI ? 4500 : 3500)
         s.walkTo = null
         s.nextIdle = now + 35_000 + Math.random() * 40_000
       }
+      // Looking for her: he turns one way, then the other.
+      if (now < s.idleUntil && s.idleText === MELONI && !calm && s.beat % 7 === 0) s.facing = s.facing > 0 ? -1 : 1
       if (s.pending !== null && now - s.pending > DOUBLE_MS) {
         s.pending = null
         s.idleUntil = 0
