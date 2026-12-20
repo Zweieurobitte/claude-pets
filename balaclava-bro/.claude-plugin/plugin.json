@@ -1,0 +1,8 @@
+{
+  "name": "balaclava-bro",
+  "version": "0.2.0",
+  "description": "Balaclava Bro: a pixel masked buddy who strolls along your Claude Code message box with a little AK. Tap him, double-tap him, spam him, or drag him and watch him parachute down.",
+  "author": { "name": "Zweieurobitte" },
+  "license": "MIT",
+  "keywords": ["pet", "pixel-art", "buddy", "companion"]
+}

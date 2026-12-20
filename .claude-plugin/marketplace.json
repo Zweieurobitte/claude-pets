@@ -1,0 +1,7 @@
+{
+  "name": "claude-pets",
+  "owner": { "name": "Zweieurobitte" },
+  "plugins": [
+    { "name": "balaclava-bro", "source": "./balaclava-bro", "description": "A pixel masked buddy with a little AK who walks, talks, shoots, throws grenades and parachutes." }
+  ]
+}
