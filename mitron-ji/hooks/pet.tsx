@@ -80,7 +80,7 @@ const DOUBLE = 'Are ye sajjan ko kya takleef hai bhai?'
 const DRAGGED = 'Desh dekh raha hai!'
 const LANDING = 'Bhaiyo aur Behno, Mai to chala videsh yatra pe!'
 const MORNING = 'Good morning Mitron!'
-const IDLE_LINES = ['Sabka saath, sabka vikas!', '70 saal mein kya hua?', 'Main desh nahi jhukne dunga', 'Mitron!', KHI, KHI, PAANI, MELONI]
+const IDLE_LINES = ['Sabka saath, sabka vikas!', '70 saal mein kya hua?', 'Main desh nahi jhukne dunga', 'Mitron!', KHI, KHI, PAANI, MELONI, 'Jai Shree Ram!']
 const dayOf = (now: number) => new Date(now).toDateString()
 const isMorning = (now: number) => { const hour = new Date(now).getHours(); return hour >= 5 && hour < 12 }
 
