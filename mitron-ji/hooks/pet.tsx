@@ -84,6 +84,12 @@ const IDLE_LINES = ['Sabka saath, sabka vikas!', '70 saal mein kya hua?', 'Main 
 const dayOf = (now: number) => new Date(now).toDateString()
 const isMorning = (now: number) => { const hour = new Date(now).getHours(); return hour >= 5 && hour < 12 }
 
+// Pixels kept clear at each side for what sticks out of his box (props, flashes), and above
+// him for the parachute, so none of it is drawn past the edge of the screen.
+const EDGE = 3
+const ABOVE = 13
+// The speech bubble keeps this far from every edge, in cells, border included.
+const MARGIN = 0.6
 const r2 = (v: number) => Math.round(v * 100) / 100
 
 const Neta: ClientModule<NetaProps, State> = (props, surface) => {
@@ -91,6 +97,9 @@ const Neta: ClientModule<NetaProps, State> = (props, surface) => {
   const { columns, rows } = surface
   const room = () => surface.columns / SIZE.x
   const sky = () => surface.rows / SIZE.y
+  const minX = () => EDGE
+  const maxX = () => Math.max(EDGE, room() - W - EDGE)
+  const maxLift = () => Math.max(0, sky() - H - ABOVE)
 
   if (surface.state === undefined) {
     const start = Date.now()
@@ -107,8 +116,8 @@ const Neta: ClientModule<NetaProps, State> = (props, surface) => {
       const now = Date.now()
       const calm = surface.isMotionReduced
       if (s.x === null) s.x = Math.max(1, (surface.columns - s.props.homeFromRight) / SIZE.x)
-      s.x = Math.max(0, Math.min(room() - W, s.x))
-      s.lift = Math.max(0, Math.min(sky() - H, s.lift))
+      s.x = Math.max(minX(), Math.min(maxX(), s.x))
+      s.lift = Math.max(0, Math.min(maxLift(), s.lift))
 
       if (s.isFalling) {
         s.lift = calm ? 0 : Math.max(0, s.lift - FALL_PER_TICK)
@@ -127,8 +136,8 @@ const Neta: ClientModule<NetaProps, State> = (props, surface) => {
       if (isBusy || calm || now < s.idleUntil || now < s.fakeerUntil) {
         s.walkTo = null
       } else if (s.walkTo === null && now > s.nextWalk) {
-        const span = Math.max(1, room() - W - 2)
-        const to = Math.max(0, Math.min(span, s.x + (Math.random() < 0.5 ? -1 : 1) * (15 + Math.random() * 60)))
+        const span = maxX()
+        const to = Math.max(minX(), Math.min(span, s.x + (Math.random() < 0.5 ? -1 : 1) * (15 + Math.random() * 60)))
         // Every stroll: first the speech, jhola in hand, then the walk.
         s.fakeerTo = to
         s.fakeerUntil = now + FAKEER_MS
@@ -210,8 +219,8 @@ const Neta: ClientModule<NetaProps, State> = (props, surface) => {
           s.talkUntil = 0
           s.annoyedUntil = 0
           s.landSayUntil = 0
-          s.x = Math.max(0, Math.min(room() - W, px - s.grab.dx))
-          s.lift = Math.max(0, Math.min(sky() - H, py - s.grab.dy))
+          s.x = Math.max(minX(), Math.min(maxX(), px - s.grab.dx))
+          s.lift = Math.max(0, Math.min(maxLift(), py - s.grab.dy))
         }
       } else if ((e.type === 'up' || e.type === 'leave') && s.grab) {
         const wasDragged = s.grab.isDragged
@@ -288,42 +297,72 @@ const Neta: ClientModule<NetaProps, State> = (props, surface) => {
   const say = saying(s, now)
   if (!say) return <Box width={columns} height={rows}>{shapes}</Box>
 
-  // A pixel bubble beside his head, on the side with room, its middle at his mouth.
+  // A pixel bubble beside his head, on the side with more room, its tail at his mouth. A line too
+  // long for that room wraps onto more lines, and the bubble never crosses the edge of the screen.
   const { x: px, y: py } = SIZE
-  const width = say.length + 2
-  const onRight = (x0 + W + 3) * px + width < columns
-  const left = onRight ? (x0 + W + 3) * px : Math.max(0.5, (x0 - 3) * px - width)
-  const top = Math.max(0.3, Math.min(rows - 1.6, (top0 + 12) * py - 0.5))
+  const rightRoom = columns - MARGIN - (x0 + W + 3) * px
+  const leftRoom = (x0 - 3) * px - MARGIN
+  const onRight = rightRoom >= say.length + 2 || rightRoom >= leftRoom
+  const sideRoom = Math.floor(onRight ? rightRoom : leftRoom)
+  // Squeezed against an edge with no room beside him: the bubble may cover him instead.
+  const fitRoom = sideRoom >= 14 ? sideRoom : Math.floor(columns - 2 * MARGIN)
+  const lines = wrap(say, Math.max(4, fitRoom - 2))
+  const width = Math.max(...lines.map(l => l.length)) + 2
+  const tall = lines.length
+  const besideLeft = onRight ? (x0 + W + 3) * px : (x0 - 3) * px - width
+  const left = Math.max(MARGIN, Math.min(columns - MARGIN - width, besideLeft))
+  const mouth = (top0 + 12) * py
+  const top = Math.max(MARGIN, Math.min(rows - MARGIN - tall, mouth - tall / 2))
   const paper = isAngry ? ANGRY_PAPER : isAnnoyed ? ANNOYED_PAPER : PAPER
   const ink = isAngry ? ANGRY_INK : isAnnoyed ? ANNOYED_INK : INK
   const slab = (grow: number, color: string) => {
     const l = left - grow * px
     const t = top - grow * py
     const w = width + 2 * grow * px
-    const tall = 1 + 2 * grow * py
+    const high = tall + 2 * grow * py
     return [
-      <Box position="absolute" left={l + px} top={t} width={w - 2 * px} height={tall} backgroundColor={color} />,
-      <Box position="absolute" left={l} top={t + py} width={w} height={tall - 2 * py} backgroundColor={color} />,
+      <Box position="absolute" left={l + px} top={t} width={w - 2 * px} height={high} backgroundColor={color} />,
+      <Box position="absolute" left={l} top={t + py} width={w} height={high - 2 * py} backgroundColor={color} />,
     ]
   }
+  // The tail only where the bubble still sits beside him.
+  const hasTail = Math.abs(left - besideLeft) < 0.01
   const edge = onRight ? left - 2 * px : left + width + px
   const tip = onRight ? edge - px : edge + px
-  const middle = top + 0.5
+  const middle = Math.max(top + 0.3, Math.min(top + tall - 0.3, mouth))
   return (
     <Box width={columns} height={rows}>
       {shapes}
       {slab(2, ink)}
-      <Box position="absolute" left={edge} top={middle - 1.5 * py} width={px * 1.1} height={3 * py} backgroundColor={ink} />
-      <Box position="absolute" left={tip} top={middle - 0.5 * py} width={px * 1.1} height={py * 1.1} backgroundColor={ink} />
+      {hasTail && <Box position="absolute" left={edge} top={middle - 1.5 * py} width={px * 1.1} height={3 * py} backgroundColor={ink} />}
+      {hasTail && <Box position="absolute" left={tip} top={middle - 0.5 * py} width={px * 1.1} height={py * 1.1} backgroundColor={ink} />}
       {slab(1, paper)}
-      <Box position="absolute" left={edge} top={middle - 0.5 * py} width={px * 1.1} height={py * 1.1} backgroundColor={paper} />
-      <Box position="absolute" left={left + 1} top={top} width={width} height={1}>
-        <Text color={ink} bold>{say}</Text>
-      </Box>
+      {hasTail && <Box position="absolute" left={edge} top={middle - 0.5 * py} width={px * 1.1} height={py * 1.1} backgroundColor={paper} />}
+      {lines.map((line, i) => (
+        <Box position="absolute" left={left + 1} top={top + i} width={width} height={1}>
+          <Text color={ink} bold>{line}</Text>
+        </Box>
+      ))}
     </Box>
   )
 }
 
+// Splits a line into lines of at most `max` characters, at spaces where it can.
+function wrap(text: string, max: number): string[] {
+  const out: string[] = []
+  let line = ''
+  for (const word of text.split(' ')) {
+    const joined = line ? line + ' ' + word : word
+    if (joined.length <= max) line = joined
+    else {
+      if (line) out.push(line)
+      line = word
+      while (line.length > max) { out.push(line.slice(0, max)); line = line.slice(max) }
+    }
+  }
+  if (line) out.push(line)
+  return out
+}
 function saying(s: State, now: number): string | null {
   if (s.grab?.isDragged) return DRAGGED
   if (s.isFalling || now < s.landSayUntil) return LANDING
