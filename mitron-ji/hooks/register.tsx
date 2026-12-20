@@ -32,13 +32,16 @@ export const register: Register = on => {
   on('ui.render', { component: 'BesidePrompt' }, async ($, e, next) => {
     if (e.surface !== 'desktop') return next(e)
     const { floatColumns, floatRows } = e.props
-    if (floatColumns - 2 * SIDE < 24 || floatRows - TOP_BAR < 7) return next(e)
+    if (floatColumns - 2 * SIDE < 24 || floatRows < 7) return next(e)
+    // Clear of the top bar where there is room for it; when space is tight, the gap shrinks
+    // rather than the pet vanishing.
+    const tall = Math.min(floatRows, Math.max(7, Math.min(TALLEST, floatRows - TOP_BAR)))
     const { Box, Client } = $.ui.resolve(e)
     const props: NetaProps = { homeFromRight: HOME_FROM_RIGHT, greetedDay }
 
     return (
       <Box width={0} height={0}>
-        <Box position="absolute" anchor="above" right={SIDE} width={floatColumns - 2 * SIDE} height={Math.min(TALLEST, floatRows - TOP_BAR)}>
+        <Box position="absolute" anchor="above" right={SIDE} width={floatColumns - 2 * SIDE} height={tall}>
           <Client key="mitron" module="./pet.tsx" props={props} width="100%" height="100%" />
         </Box>
       </Box>
