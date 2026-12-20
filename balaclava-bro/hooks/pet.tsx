@@ -270,8 +270,9 @@ const Bro: ClientModule<BroProps, State> = (props, surface) => {
   const calm = surface.isMotionReduced
   const which = act(s, now, calm)
   const isAngry = which === 'angryA' || which === 'angryB'
-  const x0 = s.x + shake(s, now, calm)
-  const top0 = sky() - H - s.lift - bob(s, now, calm)
+  // Clamped once more where he is drawn, so a shake, a breath or a hop never takes him past an edge.
+  const x0 = Math.max(minX(), Math.min(maxX(), s.x + shake(s, now, calm)))
+  const top0 = Math.max(0, Math.min(sky() - H, sky() - H - s.lift - bob(s, now, calm)))
 
   const flip = s.facing < 0
   // A shape of his own, in his pixels, mirrored when he faces left.

@@ -267,8 +267,9 @@ const Neta: ClientModule<NetaProps, State> = (props, surface) => {
   const which = act(s, now, calm)
   const isAnnoyed = which === 'annoyedA' || which === 'annoyedB'
   const isAngry = which === 'angryA' || which === 'angryB'
-  const x0 = s.x + shake(s, now, calm)
-  const top0 = sky() - H - s.lift - bob(s, now, calm)
+  // Clamped once more where he is drawn, so a shake, a breath or a hop never takes him past an edge.
+  const x0 = Math.max(minX(), Math.min(maxX(), s.x + shake(s, now, calm)))
+  const top0 = Math.max(0, Math.min(sky() - H, sky() - H - s.lift - bob(s, now, calm)))
 
   const flip = s.facing < 0
   const own = (x: number, y: number, wide: number, tall: number, color: string) => pixel(x0 + (flip ? W - x - wide : x), top0 + y, wide, tall, color)
