@@ -99,7 +99,9 @@ const Neta: ClientModule<NetaProps, State> = (props, surface) => {
   const sky = () => surface.rows / SIZE.y
   const minX = () => EDGE
   const maxX = () => Math.max(EDGE, room() - W - EDGE)
-  const maxLift = () => Math.max(0, sky() - H - ABOVE)
+  // He can be held right up to the top; falling, he stays low enough for the parachute above him.
+  const maxLift = () => Math.max(0, sky() - H)
+  const maxFall = () => Math.max(0, sky() - H - ABOVE)
 
   if (surface.state === undefined) {
     const start = Date.now()
@@ -117,7 +119,7 @@ const Neta: ClientModule<NetaProps, State> = (props, surface) => {
       const calm = surface.isMotionReduced
       if (s.x === null) s.x = Math.max(1, (surface.columns - s.props.homeFromRight) / SIZE.x)
       s.x = Math.max(minX(), Math.min(maxX(), s.x))
-      s.lift = Math.max(0, Math.min(maxLift(), s.lift))
+      s.lift = Math.max(0, Math.min(s.isFalling ? maxFall() : maxLift(), s.lift))
 
       if (s.isFalling) {
         s.lift = calm ? 0 : Math.max(0, s.lift - FALL_PER_TICK)
@@ -227,7 +229,7 @@ const Neta: ClientModule<NetaProps, State> = (props, surface) => {
         s.grab = null
         s.lastTouch = now
         if (wasDragged) {
-          if (s.lift > 1) s.isFalling = true
+          if (s.lift > 1) { s.isFalling = true; s.lift = Math.min(s.lift, maxFall()) }
           else s.landSayUntil = now + 3500
         } else if (e.type === 'up') {
           s.taps = [...s.taps.filter(t => now - t < FRENZY_MS), now]
