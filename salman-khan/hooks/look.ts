@@ -1,0 +1,78 @@
+// Salman Khan: on stage with no shirt, dark glasses, ripped white jeans and a silver and blue
+// guitar, one arm thrown up to the crowd.
+import type { Look } from './shapes.js'
+
+export const ID = 'salman-khan'
+export const HOME = 0.38
+export const LINES = {
+  tap: 'Bhai aa gaya!',
+  double: 'Kya re, bhai se masti?',
+  angry: 'Bhai ka dimaag mat kharab kar!',
+  walk: 'Chalo, stage pe milte hain!',
+  dragged: 'Arre, guitar sambhal ke!',
+  landing: 'Bhai ki entry, seeti bajao!',
+  morning: 'Good morning, bhai log!',
+  laugh: 'Hehehehe!',
+  water: 'Paani piyo, body banao',
+  idle: ['Shirt? Woh kya hota hai?', 'Aaj gym gaye the?', 'Haath upar, public!'],
+}
+export const LOOK: Look = {
+  colors: {
+    k: '#3b2a24', H: '#5f463c', b: '#2c1e19', s: '#d99c69', S: '#b67746', l: '#b0604f',
+    K: '#14141a', D: '#565668', o: '#d99c69', O: '#b67746', g: '#c9cfda', G: '#8f98a8', q: '#2456d6', a: '#8a5a34', A: '#5d3a20',
+    c: '#f3f1ea', C: '#c98d60', d: '#c9c5ba', u: '#7a4526', U: '#4e2a16', x: '#4a3a34',
+  },
+  head: [
+    '......kkkkkkkk......',
+    '....kkkHkkkkkkkk....',
+    '...kkHkkkkkHkkkkk...',
+    '...kkkkkkkkkkkkkk...',
+    '...kkksssssssskkk...',
+    '...kssssssssssssk...',
+    '...kssssssssssssk...',
+    '..SksssssssssssskS..',
+    '..SssssssssssssssS..',
+    '..SssssssssssssssS..',
+    '...sssssSSSSsssss...',
+    '...ssssssssssssss...',
+    '...ssssssssssssss...',
+    '...ssssssssssssss...',
+    '...SssssssssssssS...',
+    '...SssssssssssssS...',
+    '....SssssssssssS....',
+    '.....SSssssssSS.....',
+    '......SSSSSSSS......',
+  ],
+  torso: [
+    '......Ssssssss......',
+    '..ssssssssssssssss..',
+    'ssssssssssssssssssss',
+    'ssSsSssssSSssssSsSss',
+    'ssSsSSSSsSSsSSSSsSss',
+    'ss.sssSssSSssSsss.ss',
+    'ss.sssSSSSSSSSsss.ss',
+    '.s.sssSssSSssSsss.s.',
+    '...xxxxxxgGxxxxxx...',
+    '...cccccccccccccc...',
+  ],
+  brow: '.bbb..bbb.', browY: 6,
+  shades: [7, ['KKKKKKKKKKKKKK', '.KDKKK..KDKKK.', '..KKK....KKK..']],
+  mouth: ['........', '..lllll.', '........'],
+  arm: ['..ss.', '.sss.', 'ssss.', '.sss.', '.sss.', '.sSs.', '.sss.', 'ssss.', 'sSss.', 'ssss.', '.sss.'],
+  isLeftHanded: true,
+  held: { x: 2, y: 17, rows: [
+    '.................GgG',
+    '................gGg.',
+    '..............aAa...',
+    '............aAa.....',
+    '...ggg....aAss......',
+    '..ggggg.aAass.......',
+    '.ggqqgggAag.........',
+    '.gqqqqGAqgg.........',
+    '.gqqGGqqgg..........',
+    '.ggqqqqqggg.........',
+    '..ggqqqgggg.........',
+    '...ggggggg..........',
+  ] },
+  chute: ['#2456d6', '#f3f1ea'],
+}

@@ -3,6 +3,9 @@
   "owner": { "name": "Zweieurobitte" },
   "plugins": [
     { "name": "balaclava-bro", "source": "./balaclava-bro", "description": "A pixel masked buddy with a little AK who walks, talks, shoots, throws grenades and parachutes." },
-    { "name": "mitron-ji", "source": "./mitron-ji", "description": "A pixel neta in a Nehru jacket who gives speeches, laughs khi khi khi, walks off with his jhola and parachutes in on a tricolour." }
+    { "name": "mitron-ji", "source": "./mitron-ji", "description": "A pixel neta in a Nehru jacket who gives speeches, laughs khi khi khi, walks off with his jhola and parachutes in on a tricolour." },
+    { "name": "mc-stan", "source": "./mc-stan", "description": "MC Stan: a pixel rapper with twisted hair, dark glasses and chains. Tap him, spam him, drag him, or let him roam with his boombox." },
+    { "name": "salman-khan", "source": "./salman-khan", "description": "Salman Khan: a pixel Bhai on stage with his guitar, dark glasses and ripped white jeans, one arm up to the crowd." },
+    { "name": "srk-don", "source": "./srk-don", "description": "SRK as Don: a pixel Shah Rukh in aviators and an undone bow tie who throws his arms wide." }
   ]
 }

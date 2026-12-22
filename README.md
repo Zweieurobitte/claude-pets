@@ -61,4 +61,58 @@ Same as above, picking **mitron-ji**:
 /plugin install mitron-ji --marketplace Zweieurobitte/claude-pets
 ```
 
+## MC Stan
+
+![MC Stan: all his poses](mc-stan-preview.png)
+
+Twisted hair, dark glasses low on his nose, goatee, silver chains, a mic, and a boombox for his walks.
+
+- **Tap:** "Kya bolti public?" (the first tap each morning: "Good morning public!")
+- **Double-tap:** "Kya dekh rela hai bhai?"
+- **Tap like crazy:** "Shemdiiiii"
+- **Drag him:** "Ae ae, chain tut jayegi!"
+- **Let go:** a parachute, and "Seedha basti mein landing, broo!"
+- **Before every walk:** "Chal broo, basti ka ek chakkar maar ke aata"
+- **On his own:** "Teri me kiiii", "Tera ghar jayinga isme", "Basti ka hasti broo", a laugh, "Paani pi le public" with a glass of water, and bursts of hearts
+
+```
+/plugin install mc-stan --marketplace Zweieurobitte/claude-pets
+```
+
+## Salman Khan
+
+![Salman Khan: all his poses](salman-khan-preview.png)
+
+On stage with his silver and blue guitar, dark glasses, ripped white jeans and no shirt, one arm up to the crowd.
+
+- **Tap:** "Bhai aa gaya!" (the first tap each morning: "Good morning, bhai log!")
+- **Double-tap:** "Kya re, bhai se masti?"
+- **Tap like crazy:** "Bhai ka dimaag mat kharab kar!"
+- **Drag him:** "Arre, guitar sambhal ke!"
+- **Let go:** a parachute, and "Bhai ki entry, seeti bajao!"
+- **Before every walk:** "Chalo, stage pe milte hain!"
+- **On his own:** "Shirt? Woh kya hota hai?", "Aaj gym gaye the?", "Haath upar, public!", a laugh, "Paani piyo, body banao" with a glass of water, and bursts of hearts
+
+```
+/plugin install salman-khan --marketplace Zweieurobitte/claude-pets
+```
+
+## SRK as Don
+
+![SRK as Don: all his poses](srk-don-preview.png)
+
+Spiky hair, aviators, white shirt with the bow tie undone. He throws both arms wide, and takes a briefcase on his walks.
+
+- **Tap:** "Don ko pakadna mushkil hi nahi, namumkin hai" (the first tap each morning: "Good morning, senorita!")
+- **Double-tap:** "Itni jaldi kya hai, senorita?"
+- **Tap like crazy:** "Don ko gussa mat dilao!"
+- **Drag him:** "Arre, shirt kharab ho jayegi!"
+- **Let go:** a parachute, and "Don ki entry hamesha upar se hoti hai!"
+- **Before every walk:** "Police peeche hai, Don chala!"
+- **On his own:** "Baahein khuli hain, aa jao!", "Don kabhi late nahi hota", "Love you all!", a laugh, "Don bhi paani peeta hai, tum bhi piyo" with a glass of water, and bursts of hearts
+
+```
+/plugin install srk-don --marketplace Zweieurobitte/claude-pets
+```
+
 Fan-made pixel art, satire and parody; not affiliated with any game, person or party.

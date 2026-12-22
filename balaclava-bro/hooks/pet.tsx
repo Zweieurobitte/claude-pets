@@ -91,7 +91,7 @@ const isMorning = (now: number) => { const hour = new Date(now).getHours(); retu
 const EDGE = 7
 const ABOVE = 13
 // The speech bubble keeps this far from every edge, in cells, border included.
-const MARGIN = 0.6
+const MARGIN = 0.8
 const r2 = (v: number) => Math.round(v * 100) / 100
 
 const Bro: ClientModule<BroProps, State> = (props, surface) => {
