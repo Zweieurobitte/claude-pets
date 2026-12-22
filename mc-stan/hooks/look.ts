@@ -5,16 +5,16 @@ import type { Look } from './shapes.js'
 export const ID = 'mc-stan'
 export const HOME = 0.12 // where he starts, from the left (0) to the right (1)
 export const LINES = {
-  tap: 'Kya bolti public?',
-  double: 'Kya dekh rela hai bhai?',
-  angry: 'Shemdiiiii',
+  tap: 'Aye, kya bolti company?',
+  double: 'Shemdiiiii',
+  angry: 'Shana ban raha hai kya?',
   walk: 'Chal broo, basti ka ek chakkar maar ke aata',
   dragged: 'Ae ae, chain tut jayegi!',
   landing: 'Seedha basti mein landing, broo!',
   morning: 'Good morning public!',
   laugh: 'Hehehe, broo!',
   water: 'Paani pi le public',
-  idle: ['Teri me kiiii', 'Tera ghar jayinga isme', 'Basti ka hasti broo'],
+  idle: ['Kya bolti public?', 'Teri me kiiii', 'Tera ghar jayinga isme', 'Basti ka hasti broo'],
 }
 export const LOOK: Look = {
   colors: {
