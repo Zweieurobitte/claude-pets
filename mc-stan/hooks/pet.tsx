@@ -71,7 +71,6 @@ const LEAVE_MS = 4000
 // Laughing twice as likely as any one line.
 const IDLE_LINES = [...LINES.idle, LINES.laugh, LINES.laugh, LINES.water]
 const dayOf = (now: number) => new Date(now).toDateString()
-const isMorning = (now: number) => { const hour = new Date(now).getHours(); return hour >= 5 && hour < 12 }
 
 // Pixels kept clear at each side for what sticks out of his box (props, flashes), and above
 // him for the parachute, so none of it is drawn past the edge of the screen.
@@ -131,7 +130,7 @@ const Pet: ClientModule<PetProps, State> = (props, surface) => {
         const to = Math.max(minX(), Math.min(span, s.x + (Math.random() < 0.5 ? -1 : 1) * (15 + Math.random() * 60)))
         // Every stroll: first his line, bag in hand, then the walk.
         s.leaveTo = to
-        s.leaveUntil = now + LEAVE_MS
+        s.leaveUntil = LINES.walk ? now + LEAVE_MS : now
         s.hasBag = true
         s.facing = to < s.x ? -1 : 1
       }
@@ -161,8 +160,8 @@ const Pet: ClientModule<PetProps, State> = (props, surface) => {
         s.pending = null
         s.idleUntil = 0
         const today = dayOf(now)
-        const isFirstToday = isMorning(now) && s.greetedDay !== today && s.props.greetedDay !== today
-        s.talkText = isFirstToday ? LINES.morning : LINES.tap
+        const isFirstToday = s.greetedDay !== today && s.props.greetedDay !== today
+        s.talkText = isFirstToday ? LINES.firstTap : LINES.tap
         if (isFirstToday) {
           s.greetedDay = today
           surface.post({ greetedDay: today })
@@ -374,8 +373,8 @@ function act(s: State, now: number, calm: boolean): Act {
   if (now < s.idleUntil && s.idleText === LINES.water) return 'wave'
   if (now < s.idleUntil && s.idleText === LINES.laugh) return calm || Math.floor(s.beat / 2) % 2 ? 'laughA' : 'laughB'
   if (now < s.annoyedUntil) return calm || Math.floor(s.beat / 3) % 2 ? 'annoyedA' : 'annoyedB'
-  // His lines and the morning greeting come with a raised hand, or both arms thrown wide.
-  if (now < s.idleUntil || (now < s.talkUntil && s.talkText === LINES.morning)) return LOOK.hasSpread ? 'spread' : 'wave'
+  // His lines and the first tap of the day come with a raised hand, or both arms thrown wide.
+  if (now < s.idleUntil || (now < s.talkUntil && s.talkText === LINES.firstTap)) return LOOK.hasSpread ? 'spread' : 'wave'
   if (now < s.talkUntil || now < s.landSayUntil || now < s.leaveUntil) return calm || Math.floor(s.beat / 2) % 2 ? 'talk' : 'idle'
   if (s.walkTo !== null) return Math.floor(s.beat / 3) % 2 ? 'walkA' : 'walkB'
   if (now < s.blinkUntil) return 'blink'

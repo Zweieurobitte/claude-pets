@@ -67,13 +67,13 @@ Same as above, picking **mitron-ji**:
 
 Twisted hair, dark glasses low on his nose, goatee, silver chains, a mic, and a boombox for his walks.
 
-- **Tap:** "Aye, kya bolti company?" (the first tap each morning: "Good morning public!")
-- **Double-tap:** "Shemdiiiii"
-- **Tap like crazy:** "Shana ban raha hai kya?"
-- **Drag him:** "Ae ae, chain tut jayegi!"
+- **Tap:** "Aye, kya bolti company?" (the first tap each day: "Kya bolti public")
+- **Double-tap:** "Shemdiiii"
+- **Tap like crazy:** "Shana ban raha hai kya laude"
+- **Drag him:** "Ye kya karrela hai tu?"
 - **Let go:** a parachute, and "Seedha basti mein landing, broo!"
-- **Before every walk:** "Chal broo, basti ka ek chakkar maar ke aata"
-- **On his own:** "Kya bolti public?", "Teri me kiiii", "Tera ghar jayinga isme", "Basti ka hasti broo", a laugh, "Paani pi le public" with a glass of water, and bursts of hearts
+- **Walks:** strolls off with his boombox
+- **On his own:** "Kya bolti public?", "Teri me kiiii", "Tera ghar jayinga isme", "Basti ka hasti broo", "Haq say", laughs "P Town baby", "Le paani pee Laude" with a glass of water, and bursts of hearts
 
 ```
 /plugin install mc-stan --marketplace Zweieurobitte/claude-pets

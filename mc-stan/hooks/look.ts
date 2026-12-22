@@ -6,15 +6,15 @@ export const ID = 'mc-stan'
 export const HOME = 0.12 // where he starts, from the left (0) to the right (1)
 export const LINES = {
   tap: 'Aye, kya bolti company?',
-  double: 'Shemdiiiii',
-  angry: 'Shana ban raha hai kya?',
-  walk: 'Chal broo, basti ka ek chakkar maar ke aata',
-  dragged: 'Ae ae, chain tut jayegi!',
+  double: 'Shemdiiii',
+  angry: 'Shana ban raha hai kya laude',
+  walk: '', // walks off without a word
+  dragged: 'Ye kya karrela hai tu?',
   landing: 'Seedha basti mein landing, broo!',
-  morning: 'Good morning public!',
-  laugh: 'Hehehe, broo!',
-  water: 'Paani pi le public',
-  idle: ['Kya bolti public?', 'Teri me kiiii', 'Tera ghar jayinga isme', 'Basti ka hasti broo'],
+  firstTap: 'Kya bolti public', // the first tap of each day, whatever the hour
+  laugh: 'P Town baby',
+  water: 'Le paani pee Laude',
+  idle: ['Kya bolti public?', 'Teri me kiiii', 'Tera ghar jayinga isme', 'Basti ka hasti broo', 'Haq say'],
 }
 export const LOOK: Look = {
   colors: {
