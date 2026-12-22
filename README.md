@@ -83,7 +83,7 @@ Twisted hair, dark glasses low on his nose, goatee, silver chains, a mic, and a 
 
 ![Salman Khan: all his poses](salman-khan-preview.png)
 
-On stage with his silver and blue guitar, dark glasses, ripped white jeans and no shirt, one arm up to the crowd.
+Swept hair, a headset mic, no shirt, ripped light jeans and a blue guitar, one arm up to the crowd.
 
 - **Tap:** "Bhai aa gaya!" (the first tap each morning: "Good morning, bhai log!")
 - **Double-tap:** "Kya re, bhai se masti?"
