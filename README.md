@@ -72,7 +72,7 @@ Twisted hair, dark glasses low on his nose, goatee, silver chains, a mic, and a 
 - **Tap like crazy:** "Shana ban raha hai kya laude"
 - **Drag him:** "Ye kya karrela hai tu?"
 - **Let go:** a parachute, and "Seedha basti mein landing, broo!"
-- **Walks:** strolls off with his boombox
+- **Walks:** now and then a few steps with his boombox, otherwise he stays put
 - **On his own:** "Kya bolti public?", "Teri me kiiii", "Tera ghar jayinga isme", "Basti ka hasti broo", "Haq say", laughs "P Town baby", "Le paani pee Laude" with a glass of water, and bursts of hearts
 
 ```

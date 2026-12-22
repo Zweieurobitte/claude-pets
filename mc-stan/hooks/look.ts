@@ -3,7 +3,7 @@
 import type { Look } from './shapes.js'
 
 export const ID = 'mc-stan'
-export const HOME = 0.12 // where he starts, from the left (0) to the right (1)
+export const HOME = 0.5 // where he starts, from the left (0) to the right (1)
 export const LINES = {
   tap: 'Aye, kya bolti company?',
   double: 'Shemdiiii',

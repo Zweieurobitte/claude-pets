@@ -51,6 +51,10 @@ const LONELY_MS = 3 * 60_000
 const HEART_MS = 2400
 const FALL_PER_TICK = 2
 const WALK_PER_TICK = 0.6
+// He mostly stands still: a few steps, then two to four minutes in one place.
+const WALK_MIN = 8
+const WALK_SPAN = 12
+const REST_MS = 2 * 60_000
 // One pixel of the pet in cells of the surface, as the other pets use.
 const SIZE = { x: 0.36, y: 0.16 }
 const PAPER = '#fffaf0'
@@ -97,7 +101,7 @@ const Pet: ClientModule<PetProps, State> = (props, surface) => {
       props, beat: 0, x: null, lift: 0, grab: null, isFalling: false, landSayUntil: 0, pending: null,
       talkUntil: 0, annoyedUntil: 0, angryUntil: 0, taps: [], leaveUntil: 0, leaveTo: null, hasBag: false, blinkUntil: 0, nextBlink: start + 2500, lastTouch: start, hearts: [], nextHeart: 0, loveUntil: 0, nextLove: start + 60_000 + Math.random() * LOVE_SPAN_MS,
       talkText: LINES.tap, greetedDay: props.greetedDay, idleText: '', idleUntil: 0, nextIdle: start + 20_000 + Math.random() * 25_000,
-      walkTo: null, nextWalk: start + 5000 + Math.random() * 20_000, facing: 1, drawn: '', count: 0,
+      walkTo: null, nextWalk: start + REST_MS + Math.random() * REST_MS, facing: 1, drawn: '', count: 0,
     }
     surface.every(TICK, () => {
       const s = surface.state ?? state
@@ -117,7 +121,7 @@ const Pet: ClientModule<PetProps, State> = (props, surface) => {
         }
       }
       const isBusy = s.grab !== null || s.isFalling || s.pending !== null || now < s.talkUntil || now < s.annoyedUntil || now < s.angryUntil || now < s.landSayUntil
-      if (isBusy) { s.leaveUntil = 0; s.leaveTo = null; s.hasBag = false }
+      if (isBusy) { s.nextWalk = Math.max(s.nextWalk, now + REST_MS); s.leaveUntil = 0; s.leaveTo = null; s.hasBag = false }
       if (s.leaveTo !== null && now >= s.leaveUntil) {
         // Said his piece: off he goes, bag in hand.
         s.walkTo = s.leaveTo
@@ -127,7 +131,7 @@ const Pet: ClientModule<PetProps, State> = (props, surface) => {
         s.walkTo = null
       } else if (s.walkTo === null && now > s.nextWalk) {
         const span = maxX()
-        const to = Math.max(minX(), Math.min(span, s.x + (Math.random() < 0.5 ? -1 : 1) * (15 + Math.random() * 60)))
+        const to = Math.max(minX(), Math.min(span, s.x + (Math.random() < 0.5 ? -1 : 1) * (WALK_MIN + Math.random() * WALK_SPAN)))
         // Every stroll: first his line, bag in hand, then the walk.
         s.leaveTo = to
         s.leaveUntil = LINES.walk ? now + LEAVE_MS : now
@@ -141,7 +145,7 @@ const Pet: ClientModule<PetProps, State> = (props, surface) => {
           s.x = s.walkTo
           s.walkTo = null
           s.hasBag = false
-          s.nextWalk = now + 20_000 + Math.random() * 20_000
+          s.nextWalk = now + REST_MS + Math.random() * REST_MS
         } else {
           s.x += Math.sign(gap) * WALK_PER_TICK
         }
